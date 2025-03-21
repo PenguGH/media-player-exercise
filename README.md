@@ -1,4 +1,10 @@
 # Linear Media Player
+Screenshot of Completed Exercise:
+![Screenshot of Completed Exercise](https://i.ibb.co/8gvBjgJ8/image.png)
+
+# Link to the deployed version of the app:
+**https://media-player-exercise-pengugh.netlify.app/**
+
 
 Hey, thanks for taking the time to work on this exercise. We're excited to see what you come up with –
 the goal is to create an audio player for playing a predefined playlist of audio files. Think of it
