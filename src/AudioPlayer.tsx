@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import playlistData from "./data/playlists.json";
-import { FaPlay, FaPause, FaStepForward} from "react-icons/fa";
+import { FaPlay, FaPause, FaStepForward, FaVolumeUp } from "react-icons/fa";
 
 const AudioPlayer: React.FC = () => {
   // Accessing tracks from the playlist.json file
@@ -67,7 +67,8 @@ const AudioPlayer: React.FC = () => {
 
 
   return (
-    // Card container for music player to seperate from background
+    <div className="flex justify-center items-center min-h-screen bg-gray-900">
+    {/* Card container for music player to seperate from background */}
     <div className="bg-gray-800 bg-opacity-90 text-white p-6 rounded-2xl shadow-lg w-96">
       {/*Album Art cover*/}
       <div className="flex items-center justify-center">
@@ -77,10 +78,10 @@ const AudioPlayer: React.FC = () => {
       </div>
 
       {/* Track information */}
-      <div className="text-center">
-        <h2 className="text-2xl font-semibold">{tracks[currentTrackIndex].name}</h2>
-        <p className="text-gray-400 text-sm">{`Track ${currentTrackIndex + 1} of ${tracks.length}`}</p>
-      </div>
+      <div className="text-center mt-4">
+          <h2 className="text-2xl font-semibold">{tracks[currentTrackIndex].name}</h2>
+          <p className="text-gray-400 text-sm">Track {currentTrackIndex + 1} of {tracks.length}</p>
+        </div>
 
       {/* Audio Element */}
       <audio
@@ -90,14 +91,16 @@ const AudioPlayer: React.FC = () => {
         onEnded={nextTrack}
       />
 
-      {/* Progress Bar Slider*/}
-      <input
-        type="range"
-        value={progress}
-        max="100"
-        className="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer"
-        onChange={handleSeek}
-      />
+      {/* Audio Progress Bar Slider*/}
+      <div className="mt-4">
+          <input
+            type="range"
+            value={progress}
+            max="100"
+            className="w-full h-1 bg-gray-600 rounded-lg appearance-none cursor-pointer"
+            onChange={handleSeek}
+          />
+       </div>
      
       {/* Controls */}
       <div className="flex justify-center gap-6 mt-4">
@@ -112,21 +115,21 @@ const AudioPlayer: React.FC = () => {
         </div>
 
       {/* Volume Control Slider*/}
-      <div className="flex flex-col items-center space-y-2 mt-4">
-        <label className="text-gray-400 text-sm">Volume</label>
+      <div className="flex items-center justify-center space-x-2 mt-4">
+      <FaVolumeUp />
         <input
           type="range"
           min="0"
           max="1"
           step="0.05"
           value={volume}
-          className="w-32 h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer"
+          className="w-32 h-1 bg-gray-600 rounded-lg appearance-none cursor-pointer"
           onChange={handleVolumeChange}
         />
       </div>
     </div>
+    </div>
   );
 };
-
 
 export default AudioPlayer;
