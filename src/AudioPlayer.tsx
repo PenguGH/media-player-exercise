@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import playlistData from "./data/playlists.json";
-
+import { FaPlay, FaPause, FaStepForward} from "react-icons/fa";
 
 const AudioPlayer: React.FC = () => {
   // Accessing tracks from the playlist.json file
@@ -67,7 +67,8 @@ const AudioPlayer: React.FC = () => {
 
 
   return (
-    <div className="max-w-md mx-auto bg-gray-900 text-white p-6 rounded-lg shadow-lg space-y-4">
+    // Card container for music player to seperate from background
+    <div className="bg-gray-800 bg-opacity-90 text-white p-6 rounded-2xl shadow-lg w-96">
       {/*Album Art cover*/}
       <div className="flex items-center justify-center">
         <div className="w-40 h-40 bg-gray-700 rounded-lg shadow-lg flex items-center justify-center">
@@ -99,21 +100,16 @@ const AudioPlayer: React.FC = () => {
       />
      
       {/* Controls */}
-      {/* Play/Pause button*/}
-      <div className="flex justify-center gap-4 mt-4">
-        <button
-          className="bg-blue-500 px-6 py-3 rounded-full shadow-lg hover:bg-blue-600 transition"
-          onClick={togglePlayPause}>
-          {isPlaying ? "Pause ⏸" : "Play ▶️"}
-        </button>
-
-        {/* Next track button */}
-        <button
-          className="bg-green-500 px-6 py-3 rounded-full shadow-lg hover:bg-green-600 transition"
-          onClick={nextTrack}>
-          Next ⏭
-        </button>
-      </div>
+      <div className="flex justify-center gap-6 mt-4">
+          {/* Play/Pause button*/}
+          <button className="bg-green-500 p-4 rounded-full shadow-lg hover:bg-green-600 transition" onClick={togglePlayPause}>
+            {isPlaying ? <FaPause size={20} /> : <FaPlay size={20} />}
+          </button>
+          {/* Next Track Button */}
+          <button className="bg-blue-500 p-4 rounded-full shadow-lg hover:bg-blue-600 transition" onClick={nextTrack}>
+            <FaStepForward size={20} />
+          </button>
+        </div>
 
       {/* Volume Control Slider*/}
       <div className="flex flex-col items-center space-y-2 mt-4">
