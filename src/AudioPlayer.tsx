@@ -27,7 +27,7 @@ const AudioPlayer: React.FC = () => {
   // Next Track Logic
   const nextTrack = () => {
     setCurrentTrackIndex((prev) => (prev + 1) % tracks.length);
-    setIsPlaying(true); // Auto-play next track
+    setIsPlaying(true); // A track is currently being played
   };
 
 
@@ -40,22 +40,37 @@ const AudioPlayer: React.FC = () => {
 
 
   return (
-    <div className="max-w-md mx-auto bg-gray-800 text-white p-6 rounded-lg shadow-lg">
+    <div className="max-w-md mx-auto bg-gray-900 text-white p-6 rounded-lg shadow-lg space-y-4">
+      {/*Album Art cover*/}
+      <div className="flex items-center justify-center">
+        <div className="w-40 h-40 bg-gray-700 rounded-lg flex items-center justify-center">
+          🎵
+        </div>
+      </div>
+
       {/* Track information */}
-      <h2 className="text-xl font-bold">{tracks[currentTrackIndex].name}</h2>
-      <audio
-        ref={audioRef}
-        src={tracks[currentTrackIndex].url}
-        onEnded={nextTrack} // Auto-plays the next track
-      />
+      <div className="text-center">
+        <h2 className="text-2xl font-semibold">{tracks[currentTrackIndex].name}</h2>
+        <p className="text-gray-400 text-sm">{`Track ${currentTrackIndex + 1} of ${tracks.length}`}</p>
+      </div>
+
+      {/* Audio Element */}
+      <audio ref={audioRef} src={tracks[currentTrackIndex].url} onEnded={nextTrack} />
      
-      {/* Play/Pause and Next Track buttons */}
+      {/* Controls */}
+      {/* Play/Pause button*/}
       <div className="flex justify-center gap-4 mt-4">
-        <button className="bg-blue-500 px-4 py-2 rounded-md" onClick={togglePlayPause}>
-          {isPlaying ? "Pause" : "Play"}
+        <button
+          className="bg-blue-500 px-6 py-3 rounded-full shadow-lg hover:bg-blue-600 transition"
+          onClick={togglePlayPause}>
+          {isPlaying ? "Pause ⏸" : "Play ▶️"}
         </button>
-        <button className="bg-green-500 px-4 py-2 rounded-md" onClick={nextTrack}>
-          Next
+
+        {/* Next track button */}
+        <button
+          className="bg-green-500 px-6 py-3 rounded-full shadow-lg hover:bg-green-600 transition"
+          onClick={nextTrack}>
+          Next ⏭
         </button>
       </div>
     </div>
