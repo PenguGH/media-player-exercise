@@ -8,10 +8,12 @@ const AudioPlayer: React.FC = () => {
  
   const [currentTrackIndex, setCurrentTrackIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
+
+  const [progress, setProgress] = useState(0);
+  const [volume, setVolume] = useState(0.5);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
-
-  // Play/Pause Button Logic
+  // Play/Pause Toggle Button Logic
   const togglePlayPause = () => {
     if (!audioRef.current) return;
 
@@ -30,6 +32,31 @@ const AudioPlayer: React.FC = () => {
     setIsPlaying(true); // A track is currently being played
   };
 
+  // New features:
+  // Update Progress Bar of Song
+  const updateProgress = () => {
+    if (audioRef.current) {
+      setProgress((audioRef.current.currentTime / audioRef.current.duration) * 100 || 0);
+    }
+  };
+
+  // Updates the audio playback position based on the value from the seek bar and adjusts the progress
+  const handleSeek = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (audioRef.current) {
+      audioRef.current.currentTime = (parseFloat(e.target.value) / 100) * audioRef.current.duration;
+      setProgress(parseFloat(e.target.value));
+    }
+  };
+  
+  // Volume Control Logic
+  const handleVolumeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const newVolume = parseFloat(e.target.value);
+    setVolume(newVolume);
+    if (audioRef.current) {
+      audioRef.current.volume = newVolume;
+    }
+  };
+
 
   // Auto-plays the next track when the current track ends
   useEffect(() => {
@@ -43,7 +70,7 @@ const AudioPlayer: React.FC = () => {
     <div className="max-w-md mx-auto bg-gray-900 text-white p-6 rounded-lg shadow-lg space-y-4">
       {/*Album Art cover*/}
       <div className="flex items-center justify-center">
-        <div className="w-40 h-40 bg-gray-700 rounded-lg flex items-center justify-center">
+        <div className="w-40 h-40 bg-gray-700 rounded-lg shadow-lg flex items-center justify-center">
           🎵
         </div>
       </div>
@@ -55,7 +82,21 @@ const AudioPlayer: React.FC = () => {
       </div>
 
       {/* Audio Element */}
-      <audio ref={audioRef} src={tracks[currentTrackIndex].url} onEnded={nextTrack} />
+      <audio
+        ref={audioRef}
+        src={tracks[currentTrackIndex].url}
+        onTimeUpdate={updateProgress}
+        onEnded={nextTrack}
+      />
+
+      {/* Progress Bar Slider*/}
+      <input
+        type="range"
+        value={progress}
+        max="100"
+        className="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer"
+        onChange={handleSeek}
+      />
      
       {/* Controls */}
       {/* Play/Pause button*/}
@@ -72,6 +113,20 @@ const AudioPlayer: React.FC = () => {
           onClick={nextTrack}>
           Next ⏭
         </button>
+      </div>
+
+      {/* Volume Control Slider*/}
+      <div className="flex flex-col items-center space-y-2 mt-4">
+        <label className="text-gray-400 text-sm">Volume</label>
+        <input
+          type="range"
+          min="0"
+          max="1"
+          step="0.05"
+          value={volume}
+          className="w-32 h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer"
+          onChange={handleVolumeChange}
+        />
       </div>
     </div>
   );
