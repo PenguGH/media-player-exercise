@@ -73,7 +73,7 @@ const AudioPlayer: React.FC = () => {
       {/*Album Art cover*/}
       <div className="flex items-center justify-center">
         <div className="w-40 h-40 bg-gray-700 rounded-lg shadow-lg flex items-center justify-center">
-          🎵
+        <span className="text-6xl">🎵</span>
         </div>
       </div>
 
