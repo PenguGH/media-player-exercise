@@ -1,6 +1,6 @@
 # Linear Media Player
 Screenshot of Completed Exercise:
-![Screenshot of Completed Exercise](https://i.ibb.co/8gvBjgJ8/image.png)
+![Screenshot of Completed Exercise](https://i.ibb.co/QFjjd3bF/image.png)
 
 # Link to the deployed version of the app:
 **https://media-player-exercise-pengugh.netlify.app/**
